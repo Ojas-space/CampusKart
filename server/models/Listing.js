@@ -1,0 +1,4 @@
+import mongoose from 'mongoose';
+const schema = new mongoose.Schema({ title:{type:String,required:true,trim:true,maxlength:90}, description:{type:String,required:true,maxlength:1600}, price:{type:Number,min:0,default:0}, category:{type:String,required:true,enum:['Books','Electronics','Cycles','Hostel','Clothing','Stationery','Sports','Other']}, condition:{type:String,enum:['New','Like new','Good','Fair'],default:'Good'}, images:[String], seller:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true}, status:{type:String,enum:['available','sold','reserved'],default:'available'}, kind:{type:String,enum:['sale','free','wanted'],default:'sale'}, location:{type:String,default:'On campus'}, views:{type:Number,default:0} },{timestamps:true});
+schema.index({title:'text',description:'text'}); schema.index({category:1,status:1,createdAt:-1});
+export default mongoose.model('Listing',schema);
