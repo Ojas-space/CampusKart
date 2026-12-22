@@ -41,7 +41,7 @@ This repository includes a Render Blueprint at `render.yaml`.
 5. Wait for the build and deployment to finish, then open the generated `onrender.com` URL.
 6. Confirm `/api/health` returns HTTP 200 with `database: connected`.
 
-The Blueprint runs `npm install && npm run check && npm run build`, starts with `npm start`, and uses `/api/health` as its health check. The app serves the built React frontend and API from the same service, so a separate frontend deployment is not needed. Render's free web services can spin down after inactivity.
+The Blueprint runs `npm install --include=dev && npm run check && npm run build`, starts with `npm start`, and uses `/api/health` as its health check. The app serves the built React frontend and API from the same service, so a separate frontend deployment is not needed. Render's free web services can spin down after inactivity.
 
 ## Environment variables
 
