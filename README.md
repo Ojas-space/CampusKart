@@ -2,27 +2,70 @@
 
 A campus-only marketplace for students to buy, sell, donate and request pre-loved items. Built with React, Vite, Express, MongoDB, JWT and Socket.IO.
 
-## Features
-- College-domain email registration (configure COLLEGE_EMAIL_DOMAINS)
+## Included in this MVP
+
+- College-domain email registration and password login
 - Password hashing with bcrypt and JWT sessions
 - Sale, free/donation and wanted listings
-- Categories, text search, price sorting and listing status management
-- Seller dashboard, wishlist and buyer/seller messaging API
-- Authenticated Socket.IO messaging channel and responsive UI
-- API rate limiting and protected write routes
+- Search, category filters, price sorting and listing status management
+- Seller dashboard and wishlist
+- Listing-level buyer/seller message API
+- Authenticated Socket.IO events scoped to buyer-specific conversations
+- Responsive marketplace UI, API rate limiting and protected write routes
 
-## Local setup
-1. Install Node.js 20+ and MongoDB (local or Atlas).
-2. Copy .env.example to .env and set MONGODB_URI and a long random JWT_SECRET.
-3. Set COLLEGE_EMAIL_DOMAINS to your institution's real email domains, comma-separated.
-4. Run npm install, then npm run dev.
-5. Open http://localhost:5173.
+## Run locally
 
-## Render deployment
-Create a Web Service from this repository. Build: npm install && npm run build. Start: npm start. Set NODE_ENV=production, MONGODB_URI, JWT_SECRET, COLLEGE_EMAIL_DOMAINS, and CLIENT_URL to the deployed URL. Render supplies PORT. Check /api/health after deployment.
+1. Install Node.js 20+.
+2. Create a MongoDB database (local MongoDB or MongoDB Atlas).
+3. Copy `.env.example` to `.env`.
+4. Set `MONGODB_URI`, a long random `JWT_SECRET`, and your real `COLLEGE_EMAIL_DOMAINS`.
+5. Run:
 
-## Important notes
-- ABES domains in the example are placeholders; confirm actual student email domains before launch. Domain matching is not email ownership verification. Add email OTP verification before treating users as verified students.
-- Listings currently accept image URLs. A file upload UI and persistent Cloudinary integration are not included in this MVP.
-- Payments are intentionally excluded. Arrange exchange and payment directly.
-- Ratings, reporting/moderation, and a dedicated chat interface are future milestones.
+   ```bash
+   npm install
+   npm run check
+   npm run build
+   npm run dev
+   ```
+
+6. Open http://localhost:5173.
+
+## Deploy on Render
+
+This repository includes a Render Blueprint at `render.yaml`.
+
+1. Create a MongoDB database and copy its connection string.
+2. Open the repository in Render and deploy it as a Blueprint.
+3. Set the prompted `MONGODB_URI` and `COLLEGE_EMAIL_DOMAINS` values.
+4. Render generates `JWT_SECRET` automatically. Keep it private.
+5. Wait for the build and deployment to finish, then open the generated `onrender.com` URL.
+6. Confirm `/api/health` returns HTTP 200 with `database: connected`.
+
+The Blueprint runs `npm install && npm run check && npm run build`, starts with `npm start`, and uses `/api/health` as its health check. The app serves the built React frontend and API from the same service, so a separate frontend deployment is not needed. Render's free web services can spin down after inactivity.
+
+## Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `JWT_SECRET` | Yes | Secret used to sign login tokens |
+| `COLLEGE_EMAIL_DOMAINS` | Yes | Comma-separated exact college email domains |
+| `NODE_ENV` | Production | Set to `production` on Render |
+| `PORT` | No | Supplied by Render; defaults to 5000 locally |
+| `CLIENT_URL` | No | Optional allowed frontend origins if frontend is hosted separately |
+
+## MVP limitations before a public campus launch
+
+- Domain matching is not email ownership verification. Add college-email OTP verification before treating accounts as verified students.
+- Confirm the actual institutional email domains before deployment; do not assume the example domains are correct.
+- Listings currently accept image URLs. A secure file upload flow and Cloudinary integration are not included.
+- The inbox is a basic message summary; a full threaded chat screen and end-to-end conversation UX still need work.
+- Seller ratings and reporting/moderation workflows are not implemented yet.
+- Payments are intentionally excluded. Arrange exchanges directly and meet in a public campus location.
+
+## Scripts
+
+- `npm run dev` — run the API and Vite development server
+- `npm run check` — check server JavaScript syntax
+- `npm run build` — build the React frontend
+- `npm start` — start the production Express server
