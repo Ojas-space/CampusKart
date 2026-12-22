@@ -9,8 +9,9 @@ A campus-only marketplace for students to buy, sell, donate and request pre-love
 - Sale, free/donation and wanted listings
 - Search, category filters, price sorting and listing status management
 - Seller dashboard and wishlist
-- Listing-level buyer/seller message API
-- Authenticated Socket.IO events scoped to buyer-specific conversations
+- Cloudinary-backed listing photo uploads (up to five images per listing)
+- Threaded buyer/seller inbox with read receipts and Socket.IO live updates
+- Seller ratings and written reviews after a sold listing and a buyer/seller conversation
 - Responsive marketplace UI, API rate limiting and protected write routes
 
 ## Run locally
@@ -56,11 +57,11 @@ The Blueprint runs `npm install --include=dev && npm run check && npm run build`
 
 ## MVP limitations before a public campus launch
 
-- Domain matching is not email ownership verification. Add college-email OTP verification before treating accounts as verified students.
+- There is deliberately no OTP flow. College-domain matching is not proof of email ownership; keep the marketplace limited to trusted campus members.
 - Confirm the actual institutional email domains before deployment; do not assume the example domains are correct.
-- Listings currently accept image URLs. A secure file upload flow and Cloudinary integration are not included.
-- The inbox is a basic message summary; a full threaded chat screen and end-to-end conversation UX still need work.
-- Seller ratings and reporting/moderation workflows are not implemented yet.
+- Configure all three Cloudinary environment variables before using photo uploads.
+- Seller reviews require a listing to be marked sold and a buyer/seller message history. One review is allowed per buyer per listing.
+- Reporting and moderation workflows are still not implemented.
 - Payments are intentionally excluded. Arrange exchanges directly and meet in a public campus location.
 
 ## Scripts
