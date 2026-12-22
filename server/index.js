@@ -14,6 +14,8 @@ import authRoutes from './routes/auth.js';
 import listingRoutes from './routes/listings.js';
 import wishlistRoutes from './routes/wishlist.js';
 import messageRoutes from './routes/messages.js';
+import uploadRoutes from './routes/uploads.js';
+import reviewRoutes from './routes/reviews.js';
 
 const app = express();
 const server = http.createServer(app);
@@ -29,6 +31,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/listings', listingRoutes);
 app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/uploads', uploadRoutes);
+app.use('/api/reviews', reviewRoutes);
 
 const io = new Server(server, { cors: { origin: origins?.length ? origins : '*' } });
 io.use((socket, next) => {
