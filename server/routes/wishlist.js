@@ -1,0 +1,12 @@
+import {Router} from 'express';
+import mongoose from 'mongoose';
+import Listing from '../models/Listing.js';
+import {protect} from '../middleware/auth.js';
+const router=Router();
+const schema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',unique:true},listings:[{type:mongoose.Schema.Types.ObjectId,ref:'Listing'}]});
+const Wishlist=mongoose.models.Wishlist||mongoose.model('Wishlist',schema);
+router.use(protect);
+router.get('/',async(req,res)=>{const w=await Wishlist.findOne({user:req.user._id}).populate({path:'listings',populate:{path:'seller',select:'name rating'}});res.json({items:w?.listings||[]});});
+router.post('/:id',async(req,res)=>{if(!await Listing.exists({_id:req.params.id}))return res.status(404).json({message:'Listing not found.'});const w=await Wishlist.findOneAndUpdate({user:req.user._id},{$addToSet:{listings:req.params.id}},{upsert:true,new:true});res.json({saved:true,count:w.listings.length});});
+router.delete('/:id',async(req,res)=>{const w=await Wishlist.findOneAndUpdate({user:req.user._id},{$pull:{listings:req.params.id}},{new:true});res.json({saved:false,count:w?.listings.length||0});});
+export default router;
