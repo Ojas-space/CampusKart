@@ -35,6 +35,9 @@ router.post('/:listingId',async(req,res)=>{
  if(!allowed&&buyerId===String(req.user._id)&&String(item.seller)!==String(req.user._id)){}else if(!allowed)return res.status(403).json({message:'Conversation not found.'});
  const recipient=String(req.user._id)===String(item.seller)?buyerId:item.seller;
  const message=await Message.create({listing:item._id,sender:req.user._id,recipient,body});
- res.status(201).json({message:await message.populate('sender','name')});
+ const populated=await message.populate('sender','name');
+ const buyer=String(req.user._id)===String(item.seller)?buyerId:String(req.user._id);
+ req.app.get('io')?.to(`conversation:${item._id}:${buyer}`).emit('new-message',populated);
+ res.status(201).json({message:populated});
 });
 export default router;
